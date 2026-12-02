@@ -1,0 +1,113 @@
+/* Mission Master: one-page site. Dark warehouse palette from the game: steel blues, alarm red, Morphic green, flag gold. */
+:root {
+  color-scheme: dark;
+  --bg: #0f1116;
+  --panel: #1a1e26;
+  --panel-edge: #2c323d;
+  --text: #ecedf1;
+  --muted: #a7abb8;
+  --blue: #4fb3ff;
+  --gold: #ffd24a;
+  --green: #7cff5a;
+  --red: #ff4d4d;
+  --radius: 16px;
+  --max: 1100px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--blue); }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 12px; }
+h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -0.02em; }
+h3 { font-size: 20px; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 24px;
+  background: rgba(15, 17, 22, 0.82);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--panel-edge);
+}
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 800; white-space: nowrap; }
+.brand img { border-radius: 8px; }
+.topbar nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.topbar nav a { color: var(--muted); text-decoration: none; font-size: 15px; font-weight: 600; }
+.topbar nav a:hover { color: var(--text); }
+
+/* Hero: the cover art with the title over its darkened left side */
+.hero { position: relative; min-height: min(82vh, 760px); display: flex; align-items: flex-end; overflow: hidden; }
+.hero picture, .hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero-art { object-fit: cover; object-position: 60% 50%; }
+.hero::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(15,17,22,0.92) 0%, rgba(15,17,22,0.55) 45%, rgba(15,17,22,0) 75%),
+    linear-gradient(0deg, var(--bg) 0%, rgba(15,17,22,0) 35%);
+}
+.hero-content { position: relative; z-index: 1; max-width: 560px; padding: 48px 24px 56px max(24px, calc((100vw - var(--max)) / 2 + 24px)); }
+.app-icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(40px, 7vw, 72px); font-weight: 900; letter-spacing: -0.03em; text-shadow: 0 4px 18px rgba(0,0,0,0.6); }
+.tagline { font-size: clamp(18px, 2.4vw, 22px); font-weight: 700; color: var(--gold); margin: 0 0 10px; }
+.lede { color: #d6d8df; margin: 0 0 24px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.button {
+  display: inline-block; padding: 12px 22px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; color: var(--text);
+  background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);
+}
+.button.primary { background: var(--blue); border-color: var(--blue); color: #04121f; }
+.button:hover { filter: brightness(1.1); }
+
+/* Sections */
+.section { max-width: var(--max); margin: 0 auto; padding: 72px 24px 24px; }
+.intro { color: var(--muted); max-width: 760px; font-size: 18px; margin: 0 0 32px; }
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
+.features article { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: var(--radius); padding: 22px; }
+.features article h3 { color: var(--gold); }
+.features article p { color: var(--muted); margin: 0; }
+
+/* Screenshots */
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 20px; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--panel-edge); image-rendering: pixelated; }
+.gallery figcaption { color: var(--muted); font-size: 15px; margin-top: 8px; }
+
+/* Support */
+.contact { background: var(--panel); border: 1px solid var(--panel-edge); border-left: 4px solid var(--blue); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 28px; }
+.contact p { margin: 0; }
+.faq details { background: var(--panel); border: 1px solid var(--panel-edge); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+.faq summary { cursor: pointer; font-weight: 700; }
+.faq details p { color: var(--muted); margin: 10px 0 0; }
+
+/* Privacy */
+.legal h3 { margin-top: 28px; font-size: 18px; color: var(--gold); }
+.legal p, .legal li { color: var(--muted); }
+.legal .meta { margin-top: -4px; }
+
+/* Footer */
+.footer { text-align: center; padding: 64px 24px 48px; color: var(--muted); border-top: 1px solid var(--panel-edge); margin-top: 72px; }
+.footer img { margin: 0 auto 12px; border-radius: 10px; }
+.footer p { margin: 6px 0; }
+.footer .fine { font-size: 13px; color: #7d818d; }
+
+@media (max-width: 640px) {
+  .topbar { padding: 10px 16px; }
+  .topbar nav { gap: 12px; flex-wrap: nowrap; }
+  .topbar nav a { font-size: 13px; }
+  /* Room for the name: the first two links are a scroll away anyway. */
+  .topbar nav a[href="#game"], .topbar nav a[href="#screens"] { display: none; }
+  .hero-content { padding: 32px 20px 40px; }
+  .gallery { grid-template-columns: 1fr; }
+  .hero::after { background: linear-gradient(0deg, var(--bg) 10%, rgba(15,17,22,0.75) 60%, rgba(15,17,22,0.35) 100%); }
+}
